@@ -42,7 +42,7 @@ The PR gets a 👀 while the review runs, then 👍 once it's posted.
 | --- | --- |
 | macOS with Node 24+ at `/opt/homebrew/bin/node` | Runs the TypeScript sources directly, no build step |
 | `ws` at `~/.local/bin/ws`, signed in as `my-github-login` | Every GitHub and git call a review makes goes through it |
-| Codex CLI through mise, with access to `gpt-6.1-sol` | Does the actual reviewing |
+| Codex CLI through mise, with access to `gpt-6.2-sol` | Does the actual reviewing |
 | Docker | Disposable databases and services per PR |
 | `JIRA_API_TOKEN` in `~/.config/workspace-secrets/ws-remote-secrets.zsh` | Lets reviews read the linked Jira ticket |
 
@@ -115,7 +115,7 @@ Defaults live in `launchd/github-reviewer-launcher`. Override any of them there,
 | `GITHUB_REVIEW_EXCLUDED_PRS` | `web#3893` | PRs to leave alone, as `repo#number` |
 | `GITHUB_REVIEW_INCLUDE_DRAFTS` | `true` | Review draft PRs too |
 | `MAX_CONCURRENT_REVIEWS` | `3` | Parallel reviews, 1 to 3 |
-| `CODEX_MODEL` | `gpt-6.1-sol` | Model doing the review |
+| `CODEX_MODEL` | `gpt-6.2-sol` | Model doing the review |
 | `CODEX_REASONING_EFFORT` | `high` | How hard it thinks |
 | `GITHUB_REVIEW_NOTIFY` | `true` | macOS notifications |
 | `GITHUB_REVIEW_RETENTION_DAYS` | `30` | How long `.state/` keeps artifacts |

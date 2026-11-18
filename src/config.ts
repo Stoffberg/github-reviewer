@@ -128,7 +128,7 @@ export const config = {
   commandPath: () => readText("COMMAND_PATH", defaultCommandPath),
 
   codexBin: () => readText("CODEX_BIN", "/Users/me/.local/share/mise/shims/codex"),
-  codexModel: () => readText("CODEX_MODEL", "gpt-6.1-sol"),
+  codexModel: () => readText("CODEX_MODEL", "gpt-6.2-sol"),
   codexReasoningEffort: () => readText("CODEX_REASONING_EFFORT", "high"),
   codexServiceTier: () => readText("CODEX_SERVICE_TIER", "default"),
   codexTimeoutMs: () => readInteger("CODEX_TIMEOUT_MS", 3_600_000),
