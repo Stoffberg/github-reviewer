@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.github-reviewer</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/me/.local/bin/github-reviewer-launcher</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/me/Library/Logs/github-reviewer/out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/me/Library/Logs/github-reviewer/err.log</string>
+</dict>
+</plist>

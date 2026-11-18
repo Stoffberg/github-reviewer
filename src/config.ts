@@ -1,0 +1,136 @@
+import fs from "node:fs";
+import path from "node:path";
+
+export const toolDirectory = path.resolve(import.meta.dirname, "..");
+
+const defaultReviewAuthors = [
+  "my-github-login",
+  "teammate-one",
+  "teammate-two",
+  "teammate-three",
+  "teammate-four",
+  "teammate-five",
+  "teammate-six",
+  "teammate-seven",
+  "teammate-eight",
+].join(",");
+
+const defaultCommandPath = [
+  "/Users/me/.local/bin",
+  "/opt/homebrew/bin",
+  "/opt/homebrew/sbin",
+  "/usr/local/bin",
+  "/usr/bin",
+  "/bin",
+  "/usr/sbin",
+  "/sbin",
+].join(":");
+
+function blankToNull(value: string | undefined): string | null {
+  const trimmed = (value ?? "").trim();
+  if (trimmed === "") {
+    return null;
+  }
+  return trimmed;
+}
+
+function readText(name: string, fallback: string): string {
+  return blankToNull(process.env[name]) ?? fallback;
+}
+
+function readList(name: string, fallback: string): string[] {
+  return readText(name, fallback)
+    .split(",")
+    .map((item) => item.trim())
+    .filter((item) => item !== "");
+}
+
+function readBoolean(name: string, fallback: boolean): boolean {
+  const value = (process.env[name] ?? "").trim().toLowerCase();
+  if (["1", "true", "yes", "on"].includes(value)) {
+    return true;
+  }
+  if (["0", "false", "no", "off"].includes(value)) {
+    return false;
+  }
+  return fallback;
+}
+
+function readInteger(name: string, fallback: number): number {
+  const value = process.env[name] ?? "";
+  if (!/^-?\d+$/.test(value)) {
+    return fallback;
+  }
+  return Number.parseInt(value, 10);
+}
+
+function stateDirectory(): string {
+  return readText("GITHUB_REVIEW_STATE_DIR", path.join(toolDirectory, ".state"));
+}
+
+function repoRoot(): string {
+  return readText("REPO_ROOT", "/Users/me/Code/workspace");
+}
+
+function worktreeRoot(): string {
+  return readText("CODEX_WORKTREE_ROOT", "/Users/me/Code/workspace/.worktrees/github-reviewer");
+}
+
+function repoPath(repo: string): string {
+  const environmentName = `REPO_PATH_${repo.replaceAll("-", "_").toUpperCase()}`;
+  const configuredPath = blankToNull(process.env[environmentName]);
+  if (configuredPath !== null) {
+    return configuredPath;
+  }
+
+  const localPath = path.join(repoRoot(), repo);
+  if (fs.existsSync(localPath) && fs.statSync(localPath).isDirectory()) {
+    return localPath;
+  }
+  return path.join(worktreeRoot(), "repositories", repo);
+}
+
+export const config = {
+  owner: () => readText("GITHUB_OWNER", "example-org"),
+  repos: () => readList("GITHUB_REPOS", "web,infra,tools"),
+  reviewScope: () => "allowlisted_pr_authors",
+  reviewAuthors: () => readList("GITHUB_REVIEW_AUTHORS", defaultReviewAuthors),
+  reviewProfile: () => readText("GITHUB_REVIEW_PROFILE", "blockers"),
+  reviewerLogin: () => readText("GITHUB_REVIEWER", "my-github-login"),
+
+  pollMs: () => readInteger("POLL_MS", 60_000),
+  once: () => readBoolean("ONCE", false) || process.argv.includes("--once"),
+  dryRun: () => readBoolean("GITHUB_REVIEW_DRY_RUN", false) || process.argv.includes("--dry-run"),
+  skipCodex: () => readBoolean("GITHUB_REVIEW_SKIP_CODEX", false),
+  includeDrafts: () => readBoolean("GITHUB_REVIEW_INCLUDE_DRAFTS", true),
+  allowSelfAuthored: () => readBoolean("GITHUB_REVIEW_ALLOW_SELF_AUTHORED", false),
+  excludedPrs: () => readList("GITHUB_REVIEW_EXCLUDED_PRS", "web#3893"),
+  githubPr: () => blankToNull(process.env.GITHUB_PR),
+  logToStdout: () => readBoolean("GITHUB_REVIEW_LOG_STDOUT", false),
+  notifications: () => readBoolean("GITHUB_REVIEW_NOTIFY", true),
+
+  maxConcurrentReviews: () => Math.min(Math.max(readInteger("MAX_CONCURRENT_REVIEWS", 3), 1), 3),
+  retentionDays: () => readInteger("GITHUB_REVIEW_RETENTION_DAYS", 30),
+
+  stateDirectory,
+  stateFile: () => path.join(stateDirectory(), "github-reviews.json"),
+  historyFile: () => path.join(stateDirectory(), "history.jsonl"),
+  baselinesFile: () => path.join(stateDirectory(), "baselines.jsonl"),
+  transcriptsDirectory: () => path.join(stateDirectory(), "transcripts"),
+  logFile: () => path.join(stateDirectory(), "logs", "github-reviewer.log"),
+  lockFile: () => path.join(stateDirectory(), "supervisor.lock"),
+  outputSchemaFile: () => path.join(toolDirectory, "review-output.schema.json"),
+
+  repoRoot,
+  repoPath,
+  worktreeRoot,
+  wsBin: () => readText("WS_BIN", "/Users/me/.local/bin/ws"),
+  commandPath: () => readText("COMMAND_PATH", defaultCommandPath),
+
+  codexBin: () => readText("CODEX_BIN", "/Users/me/.local/share/mise/shims/codex"),
+  codexModel: () => readText("CODEX_MODEL", "gpt-6.1-sol"),
+  codexReasoningEffort: () => readText("CODEX_REASONING_EFFORT", "high"),
+  codexServiceTier: () => readText("CODEX_SERVICE_TIER", "default"),
+  codexTimeoutMs: () => readInteger("CODEX_TIMEOUT_MS", 3_600_000),
+  agentBrowserBin: () => path.join(toolDirectory, ".runtime/node_modules/.bin/agent-browser"),
+};
