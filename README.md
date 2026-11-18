@@ -20,7 +20,7 @@ Clone into the team workspace and install:
 
 ```sh
 cd ~/Code/workspace/tools
-ws gh repo clone my-github-login/github-reviewer github-reviewer
+GH_CONFIG_DIR=~/.config/gh-personal gh repo clone Stoffberg/github-reviewer
 github-reviewer/setup/sync.sh install
 ```
 
@@ -41,7 +41,7 @@ The PR gets a 👀 while the review runs, then 👍 once it's posted.
 | Tool | Why |
 | --- | --- |
 | macOS with Node 24+ at `/opt/homebrew/bin/node` | Runs the TypeScript sources directly, no build step |
-| `ws` at `~/.local/bin/ws`, signed in as `my-github-login` | Every GitHub and git call goes through it |
+| `ws` at `~/.local/bin/ws`, signed in as `my-github-login` | Every GitHub and git call a review makes goes through it |
 | Codex CLI through mise, with access to `gpt-6.1-sol` | Does the actual reviewing |
 | Docker | Disposable databases and services per PR |
 | `JIRA_API_TOKEN` in `~/.config/workspace-secrets/ws-remote-secrets.zsh` | Lets reviews read the linked Jira ticket |
@@ -124,7 +124,7 @@ The review prompt itself is in `src/prompt.ts`. Change the tone, threshold or va
 
 ## Recreate the whole setup
 
-This repo also carries the rest of the team Claude setup, so a new machine is one clone away from working the same way.
+The repo lives on the personal `Stoffberg` account, outside `ws`'s team scope, so clone and push it with the `gh-personal` config as shown. It also carries the rest of the team Claude setup, so a new machine is one clone away from working the same way.
 
 | In the repo | Goes to |
 | --- | --- |
@@ -138,7 +138,8 @@ This repo also carries the rest of the team Claude setup, so a new machine is on
 
 ```sh
 setup/sync.sh capture
-ws git commit -am "chore: sync setup" && ws git push
+git add -A && git commit -m "chore: sync setup"
+GH_CONFIG_DIR=~/.config/gh-personal git push
 ```
 
 **On a new machine, or after a reset:**
