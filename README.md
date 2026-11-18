@@ -133,6 +133,7 @@ The repo lives on the personal `Stoffberg` account, outside `ws`'s team scope, s
 | `setup/workspace/CLAUDE.md` | `~/Code/workspace/CLAUDE.md`, the team workspace instructions |
 | `setup/skills/*` | `~/.claude/skills/`: catchup, council, full-send, full-stop, hill-climb, sol-loop, writing and more |
 | `launchd/*` | The reviewer's launcher and launchd agent |
+| `setup/bin/pr-wait` | `~/.local/bin/pr-wait`, waits on a PR using the workspace's own login |
 
 **Changed something locally?** Pull it into the repo and commit:
 
