@@ -134,6 +134,7 @@ The repo lives on the personal `Stoffberg` account, outside `ws`'s team scope, s
 | `setup/skills/*` | `~/.claude/skills/`: catchup, council, full-send, full-stop, hill-climb, sol-loop, writing and more |
 | `launchd/*` | The reviewer's launcher and launchd agent |
 | `setup/bin/pr-wait` | `~/.local/bin/pr-wait`, waits on a PR using the workspace's own login |
+| `setup/claude/hooks/check-pr-watch.sh` | `~/.claude_personal/hooks/`, blocks a T3 watch on a PR its account cannot read |
 
 **Changed something locally?** Pull it into the repo and commit:
 
