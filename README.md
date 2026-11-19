@@ -119,8 +119,9 @@ Defaults live in `launchd/github-reviewer-launcher`. Override any of them there,
 | `CODEX_REASONING_EFFORT` | `high` | How hard it thinks |
 | `GITHUB_REVIEW_NOTIFY` | `true` | macOS notifications |
 | `GITHUB_REVIEW_RETENTION_DAYS` | `30` | How long `.state/` keeps artifacts |
+| `GITHUB_REVIEW_CONVENTIONS_FILE` | `$REPO_ROOT/review-conventions.md` | Team conventions added to every review prompt |
 
-The review prompt itself is in `src/prompt.ts`. Change the tone, threshold or validation rules there.
+The review prompt itself is in `src/prompt.ts`. Change the tone, threshold or validation rules there. Team conventions live in `~/Code/workspace/review-conventions.md` and are read on every review, so editing that file needs no restart.
 
 ## Recreate the whole setup
 
@@ -131,6 +132,7 @@ The repo lives on the personal `Stoffberg` account, outside `ws`'s team scope, s
 | `setup/claude/CLAUDE.md` | `~/.claude/CLAUDE.md`, the global instructions |
 | `setup/claude/settings.json` | `~/.claude/settings.json` |
 | `setup/workspace/CLAUDE.md` | `~/Code/workspace/CLAUDE.md`, the team workspace instructions |
+| `setup/workspace/review-conventions.md` | `~/Code/workspace/review-conventions.md`, team conventions the reviewer reads on every review |
 | `setup/skills/*` | `~/.claude/skills/`: catchup, council, full-send, full-stop, hill-climb, sol-loop, writing and more |
 | `launchd/*` | The reviewer's launcher and launchd agent |
 | `setup/bin/pr-wait` | `~/.local/bin/pr-wait`, waits on a PR using the workspace's own login |

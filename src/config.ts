@@ -123,6 +123,7 @@ export const config = {
 
   repoRoot,
   repoPath,
+  reviewConventionsFile: () => readText("GITHUB_REVIEW_CONVENTIONS_FILE", path.join(repoRoot(), "review-conventions.md")),
   worktreeRoot,
   wsBin: () => readText("WS_BIN", "/Users/me/.local/bin/ws"),
   commandPath: () => readText("COMMAND_PATH", defaultCommandPath),
