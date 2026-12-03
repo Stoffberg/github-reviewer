@@ -30,7 +30,7 @@ function readText(name: string, fallback: string): string {
 function requireText(name: string): string {
   const value = blankToNull(process.env[name]);
   if (value === null) {
-    throw new Error(`${name} is not set; copy reviewer.env.example to reviewer.env and fill it in`);
+    throw new Error(`${name} is not set; see reviewer.env.example`);
   }
   return value;
 }

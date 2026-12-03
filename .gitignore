@@ -2,4 +2,3 @@ node_modules/
 .state/
 .backups/
 .DS_Store
-reviewer.env

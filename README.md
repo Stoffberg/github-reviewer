@@ -21,7 +21,8 @@ Clone it into your workspace, the folder that holds the repos you review, then f
 cd ~/Code/my-workspace/tools
 git clone https://github.com/Stoffberg/github-reviewer.git
 cd github-reviewer
-cp reviewer.env.example reviewer.env    # set your org, repos, login and team
+mkdir -p ~/.config/github-reviewer
+cp reviewer.env.example ~/.config/github-reviewer/reviewer.env    # set your org, repos, login and team
 launchd/install.sh
 ```
 
@@ -105,7 +106,9 @@ Logs, transcripts and review results live in `.state/` and are pruned after 30 d
 
 ## Change what it reviews
 
-Settings live in `reviewer.env`, which is gitignored and sourced by `run-github-reviewer.sh`. Change it, then restart.
+Settings live in `~/.config/github-reviewer/reviewer.env`, sourced by `run-github-reviewer.sh`. Change it, then restart.
+
+The launchd agent runs a copy of `run-github-reviewer.sh` from `~/.local/bin`, because macOS blocks background shells from reading files under `~/Documents`, `~/Desktop` and `~/Downloads`. Run `launchd/install.sh` again after pulling a change to that script.
 
 | Setting | Default | What it does |
 | --- | --- | --- |

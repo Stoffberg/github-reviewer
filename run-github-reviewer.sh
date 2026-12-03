@@ -1,13 +1,13 @@
 #!/bin/zsh
 set -euo pipefail
 
-reviewer_dir="${0:A:h}"
-env_file="$reviewer_dir/reviewer.env"
+reviewer_dir="${GITHUB_REVIEWER_DIR:-${0:A:h}}"
+env_file="$HOME/.config/github-reviewer/reviewer.env"
 state_dir="$reviewer_dir/.state"
 pid_file="$state_dir/github-reviewer.pid"
 
 if [[ ! -f "$env_file" ]]; then
-  print -r -- "missing $env_file; copy reviewer.env.example to reviewer.env and fill it in" >&2
+  print -r -- "missing $env_file; copy reviewer.env.example there and fill it in" >&2
   exit 78
 fi
 
