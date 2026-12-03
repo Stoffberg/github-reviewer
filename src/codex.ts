@@ -21,10 +21,7 @@ const forcedStopDelayMs = 10_000;
 const pipeDrainTimeoutMs = 15_000;
 
 function codexEnvironment(): Record<string, string> {
-  return {
-    PATH: config.commandPath(),
-    JIRA_API_TOKEN: process.env.JIRA_API_TOKEN ?? "",
-  };
+  return { PATH: config.commandPath() };
 }
 
 function loginShellArguments(args: string[]): string[] {
@@ -200,7 +197,7 @@ export function stopAllCodexRuns(): void {
 
 export async function preflight(expectedGithubLogin: string): Promise<PreflightResult> {
   const version = await runCommand("/bin/zsh", loginShellArguments(["--version"]), {
-    cwd: config.repoRoot(),
+    cwd: config.workspaceRoot(),
     env: codexEnvironment(),
   });
   if (version.status !== 0) {
@@ -208,7 +205,7 @@ export async function preflight(expectedGithubLogin: string): Promise<PreflightR
   }
 
   const login = await runCommand("/bin/zsh", loginShellArguments(["login", "status"]), {
-    cwd: config.repoRoot(),
+    cwd: config.workspaceRoot(),
     env: codexEnvironment(),
   });
   if (login.status !== 0 || !/logged in/i.test(login.output)) {

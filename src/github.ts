@@ -25,11 +25,11 @@ export type AuthorResponse = {
 };
 
 function wsEnvironment(): Record<string, string> {
-  return { PATH: config.commandPath(), WORKSPACE_OVERRIDE: config.repoRoot() };
+  return { PATH: config.commandPath(), WORKSPACE_OVERRIDE: config.workspaceRoot() };
 }
 
 async function wsJson(args: string[]): Promise<Json> {
-  const result = await runCommand(config.wsBin(), args, { cwd: config.repoRoot(), env: wsEnvironment() });
+  const result = await runCommand(config.wsBin(), args, { cwd: config.workspaceRoot(), env: wsEnvironment() });
   if (result.status !== 0) {
     throw new Error(`ws ${args.join(" ")} failed: ${tail(result.output)}`);
   }
@@ -53,7 +53,7 @@ export async function viewerLogin(): Promise<string> {
   const context = await wsJson(["context", "--pretty"]);
   const login = context.GITHUB_ACCOUNT;
   if (typeof login !== "string" || login === "") {
-    throw new Error("team workspace has no GitHub account");
+    throw new Error("Workspace has no GitHub account");
   }
   return login;
 }

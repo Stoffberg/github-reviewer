@@ -6,7 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "start": "node src/main.ts",
+    "start": "./run-github-reviewer.sh",
     "stats": "node src/main.ts --stats",
     "test": "node --test 'test/*.test.ts'",
     "typecheck": "tsc --noEmit"

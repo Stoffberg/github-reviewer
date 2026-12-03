@@ -18,7 +18,7 @@ test("runs three review workers concurrently", async () => {
   const gates = [deferred(), deferred(), deferred()];
 
   for (const number of [1, 2, 3]) {
-    pool.start(`example-org/web#${number}`, async () => {
+    pool.start(`example-org/example-repo#${number}`, async () => {
       started.push(number);
       await gates[number - 1].promise;
     });

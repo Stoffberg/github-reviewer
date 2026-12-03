@@ -42,7 +42,7 @@ export function browserSessionName(worktreePath: string): string {
 function wsGit(cwd: string, args: string[]): Promise<CommandResult> {
   return runCommand(config.wsBin(), ["git", ...args], {
     cwd,
-    env: { PATH: config.commandPath(), WORKSPACE_OVERRIDE: config.repoRoot() },
+    env: { PATH: config.commandPath(), WORKSPACE_OVERRIDE: config.workspaceRoot() },
   });
 }
 
@@ -104,7 +104,7 @@ async function ensureRepository(review: Review, repoPath: string): Promise<strin
   const result = await runCommand(
     config.wsBin(),
     ["git", "clone", "--filter=blob:none", `https://github.com/${fullName}.git`, clonePath],
-    { cwd: config.repoRoot(), env: { PATH: config.commandPath(), WORKSPACE_OVERRIDE: config.repoRoot() } },
+    { cwd: config.workspaceRoot(), env: { PATH: config.commandPath(), WORKSPACE_OVERRIDE: config.workspaceRoot() } },
   );
 
   if (result.status !== 0) {
