@@ -56,6 +56,9 @@ PLIST
 
 if launchctl print "$domain/$label" >/dev/null 2>&1; then
   launchctl bootout "$domain/$label"
+  while launchctl print "$domain/$label" >/dev/null 2>&1; do
+    sleep 1
+  done
 fi
 launchctl bootstrap "$domain" "$plist"
 print -r -- "started $label from $reviewer_dir"
