@@ -147,16 +147,26 @@ export async function sweepLeftoverWorktrees(): Promise<void> {
     }
 
     const worktreePath = path.join(activeDirectory, name);
-    const sourceRepoPath = mainRepositoryOf(worktreePath);
-    if (sourceRepoPath === null) {
+    const link = worktreeLinkOf(worktreePath);
+    if (link === null) {
       logInfo("leftover review directory is not a worktree; left in place", { path: worktreePath });
       continue;
     }
 
     await closeBrowserSession(name);
     await stopProcessesUsingPath(worktreePath);
-    const result = await repoLocks.run(sourceRepoPath, () =>
-      wsGit(sourceRepoPath, ["worktree", "remove", "--force", worktreePath]),
+    if (!fs.existsSync(link.gitDirectory)) {
+      try {
+        fs.rmSync(worktreePath, { recursive: true, force: true });
+        logInfo("removed orphaned review worktree", { path: worktreePath });
+      } catch (error) {
+        logInfo("orphaned review worktree removal failed", { path: worktreePath, error: String(error) });
+      }
+      continue;
+    }
+
+    const result = await repoLocks.run(link.sourceRepoPath, () =>
+      wsGit(link.sourceRepoPath, ["worktree", "remove", "--force", worktreePath]),
     );
     if (result.status === 0) {
       logInfo("removed leftover review worktree", { path: worktreePath });
@@ -170,7 +180,7 @@ export async function sweepLeftoverDockerResources(): Promise<void> {
   await removeDockerResources("github-reviewer-");
 }
 
-function mainRepositoryOf(worktreePath: string): string | null {
+function worktreeLinkOf(worktreePath: string): { gitDirectory: string; sourceRepoPath: string } | null {
   const gitFile = path.join(worktreePath, ".git");
   if (!fs.existsSync(gitFile) || !fs.statSync(gitFile).isFile()) {
     return null;
@@ -187,7 +197,7 @@ function mainRepositoryOf(worktreePath: string): string | null {
   if (markerIndex === -1) {
     return null;
   }
-  return gitDirectory.slice(0, markerIndex);
+  return { gitDirectory, sourceRepoPath: gitDirectory.slice(0, markerIndex) };
 }
 
 async function closeBrowserSession(sessionName: string): Promise<void> {
